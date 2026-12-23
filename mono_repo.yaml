@@ -8,14 +8,8 @@ merge_stages:
 - unit_test
 
 github:
-  on:
-    push:
-      branches:
-      - main
-    pull_request:
-    schedule:
-    # Setting just `cron` keeps the defaults for `push` and `pull_request`
-    - cron: '0 0 * * 0' # “At 00:00 (UTC) on Sunday.”
+  # Setting just `cron` keeps the defaults for `push` and `pull_request`
+  cron: '0 0 * * 0' # “At 00:00 (UTC) on Sunday.”
 
   workflows:
     lint:
