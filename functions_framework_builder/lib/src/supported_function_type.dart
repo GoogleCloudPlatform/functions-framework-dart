@@ -18,7 +18,6 @@ import 'package:analyzer/dart/element/type.dart';
 import 'package:build/build.dart';
 import 'package:source_helper/source_helper.dart';
 
-import 'analyzer_utils.dart';
 import 'constants.dart';
 
 class SupportedFunctionType {

@@ -1,5 +1,6 @@
 # https://dart.dev/guides/language/analysis-options
 analyzer:
   errors:
+    deprecated_member_use: ignore
     inference_failure_on_collection_literal: ignore
     require_trailing_commas: ignore
