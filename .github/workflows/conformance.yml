@@ -11,6 +11,8 @@ defaults:
     shell: bash
 env:
   PUB_ENVIRONMENT: bot.github
+permissions:
+  contents: read
 
 jobs:
   conformance:
@@ -36,11 +38,13 @@ jobs:
     - run: dart --version
 
     - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+      with:
+        persist-credentials: false
     - run: dart pub upgrade
       working-directory: integration_test
 
     - name: Run HTTP conformance tests
-      uses: GoogleCloudPlatform/functions-framework-conformance/action@v1.8.8
+      uses: GoogleCloudPlatform/functions-framework-conformance/action@403fda9e6e176aae87646aace9bed075cee8e7fd # v1.8.8
       with:
         functionType: 'http'
         useBuildpacks: false
@@ -49,7 +53,7 @@ jobs:
         startDelay: 3
 
     - name: Run CloudEvent conformance tests
-      uses: GoogleCloudPlatform/functions-framework-conformance/action@v1.8.8
+      uses: GoogleCloudPlatform/functions-framework-conformance/action@403fda9e6e176aae87646aace9bed075cee8e7fd # v1.8.8
       with:
         functionType: 'cloudevent'
         useBuildpacks: false
